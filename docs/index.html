@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulaire CEE</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f3f4f6;
+            color: #111827;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .app {
+            min-height: 100vh;
+            padding: 34px 16px;
+        }
+
+        .form-card {
+            max-width: 980px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 18px;
+            box-shadow: 0 20px 60px rgba(15, 23, 42, 0.12);
+            overflow: hidden;
+        }
+
+        .form-header {
+            padding: 34px 42px;
+            background: #111827;
+            color: #fff;
+        }
+
+        .form-header .eyebrow {
+            margin: 0 0 8px;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1.6px;
+            color: #d1d5db;
+            font-weight: 700;
+        }
+
+        .form-header h1 {
+            margin: 0;
+            font-size: 32px;
+            line-height: 1.15;
+        }
+
+        .form-header p {
+            max-width: 720px;
+            margin: 12px 0 0;
+            color: #d1d5db;
+            line-height: 1.6;
+        }
+
+        form {
+            padding: 34px 42px 42px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .field label {
+            font-size: 14px;
+            font-weight: 700;
+            color: #374151;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            padding: 12px 13px;
+            font-size: 15px;
+            font-family: inherit;
+            outline: none;
+            background: #fff;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: #111827;
+            box-shadow: 0 0 0 3px rgba(17, 24, 39, 0.12);
+        }
+
+        .question-block {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 230px;
+            gap: 22px;
+            align-items: start;
+            padding: 26px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .question-block:first-of-type {
+            margin-top: 24px;
+        }
+
+        .question-text {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+        }
+
+        .question-text span {
+            font-weight: 800;
+            color: #111827;
+            white-space: nowrap;
+        }
+
+        .question-text p {
+            margin: 0;
+            font-weight: 700;
+            line-height: 1.45;
+        }
+
+        .radio-row {
+            display: flex;
+            justify-content: flex-end;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .radio-row label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+        }
+
+        .radio-row input {
+            width: 18px;
+            height: 18px;
+            box-shadow: none;
+        }
+
+        .fixed-date,
+        .company-name {
+            grid-column: 1 / 2;
+            margin-top: -12px;
+            padding-left: 32px;
+            font-weight: 700;
+        }
+
+        .inline-field {
+            grid-column: 1 / -1;
+            margin-top: 2px;
+        }
+
+        .short-field {
+            max-width: 180px;
+        }
+
+        .signature-box {
+            margin-top: 34px;
+            padding: 28px;
+            background: #f3f4f6;
+            border-radius: 16px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .signature-box p {
+            margin: 0 0 22px;
+            font-weight: 700;
+        }
+
+        .signature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .optional {
+            font-size: 12px;
+            font-weight: 500;
+            color: #6b7280;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 32px;
+            gap: 12px;
+        }
+
+        button {
+            border: none;
+            background: #111827;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 800;
+            padding: 15px 24px;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+
+        button.secondary {
+            background: #4b5563;
+        }
+
+        .document-wrapper {
+            display: none;
+            max-width: 920px;
+            margin: 0 auto;
+        }
+
+        .document-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .paper {
+            background: #fff;
+            padding: 24px 30px;
+            min-height: 1120px;
+            box-shadow: 0 20px 60px rgba(15, 23, 42, 0.16);
+            font-family: Arial, Helvetica, sans-serif;
+            color: #111;
+            font-size: 13px;
+            line-height: 1.35;
+        }
+
+        .pdf-reference {
+            background: #e7e7e7;
+            padding: 8px 10px;
+            font-weight: bold;
+            margin-bottom: 18px;
+        }
+
+        .pdf-question {
+            display: grid;
+            grid-template-columns: 1fr 210px;
+            gap: 20px;
+            margin-bottom: 18px;
+            align-items: start;
+        }
+
+        .pdf-question-text {
+            font-weight: bold;
+        }
+
+        .pdf-question-text .num {
+            display: inline-block;
+            width: 26px;
+        }
+
+        .pdf-answer {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            text-align: center;
+            font-weight: bold;
+            gap: 12px;
+        }
+
+        .pdf-answer .label {
+            margin-bottom: 6px;
+        }
+
+        .check {
+            width: 13px;
+            height: 13px;
+            border: 1px solid #111;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            line-height: 1;
+        }
+
+        .pdf-subline {
+            margin-top: 8px;
+            padding-left: 26px;
+            font-weight: bold;
+        }
+
+        .pdf-written {
+            margin-top: 6px;
+            margin-left: 26px;
+            min-height: 18px;
+            border-bottom: 1px solid #333;
+            font-weight: normal;
+            padding: 2px 4px;
+        }
+
+        .pdf-written.large {
+            min-height: 28px;
+        }
+
+        .pdf-signature {
+            margin-top: 28px;
+            background: #d9d9d9;
+            padding: 16px 16px 54px;
+            font-weight: bold;
+        }
+
+        .pdf-signature-title {
+            margin-bottom: 18px;
+        }
+
+        .pdf-signature-grid {
+            display: grid;
+            grid-template-columns: 110px 1fr 110px 1fr;
+            row-gap: 18px;
+            column-gap: 10px;
+            align-items: center;
+        }
+
+        .pdf-signature-grid .value {
+            font-weight: normal;
+        }
+
+        @media (max-width: 720px) {
+            .app {
+                padding: 20px 10px;
+            }
+
+            .form-header {
+                padding: 26px 22px;
+            }
+
+            .form-header h1 {
+                font-size: 25px;
+            }
+
+            form {
+                padding: 24px 22px 30px;
+            }
+
+            .question-block {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            .radio-row {
+                justify-content: flex-start;
+            }
+
+            .fixed-date,
+            .company-name {
+                grid-column: auto;
+                padding-left: 28px;
+                margin-top: -6px;
+            }
+
+            .signature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+
+        @media print {
+            body {
+                background: #fff;
+            }
+
+            .form-card,
+            .document-actions {
+                display: none !important;
+            }
+
+            .app {
+                padding: 0;
+            }
+
+            .document-wrapper {
+                display: block !important;
+                max-width: none;
+                margin: 0;
+            }
+
+            .paper {
+                box-shadow: none;
+                padding: 0;
+                min-height: auto;
+            }
+
+            @page {
+                size: A4;
+                margin: 18mm 14mm;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <section class="form-card" id="formCard">
+        <div class="form-header">
+            <p class="eyebrow">Formulaire CEE</p>
+            <h1>Attestation d’informations luminaire</h1>
+            <p>
+                Remplissez les champs ci-dessous. Le document final sera généré automatiquement,
+                puis vous pourrez l’enregistrer en PDF.
+            </p>
+        </div>
+
+        <form id="ceeForm">
+            <div class="field">
+                <label for="references">Nos références</label>
+                <input type="text" id="references" name="references" placeholder="Ex : 10232OBL/81433 - LPE-2024...">
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">
+                    <span>1°</span>
+                    <p>Avez-vous signé un devis avec prime de CEE du demandeur TOTALENERGIES Electricité et Gaz France ?</p>
+                </div>
+                <div class="radio-row">
+                    <label><input type="radio" name="q1" value="Oui" required> Oui</label>
+                    <label><input type="radio" name="q1" value="Non"> Non</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">
+                    <span>2°</span>
+                    <p>La date de signature du devis est-elle la suivante ?</p>
+                </div>
+
+                <div class="fixed-date">27/12/2024</div>
+
+                <div class="radio-row">
+                    <label><input type="radio" name="q2" value="Oui" required> Oui</label>
+                    <label><input type="radio" name="q2" value="Non"> Non</label>
+                </div>
+
+                <div class="field inline-field">
+                    <label for="q2_date">Si non, précisez la date</label>
+                    <input type="text" id="q2_date" name="q2_date" placeholder="Ex : 28/12/2024">
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">
+                    <span>3°</span>
+                    <p>S’agit-il d’un éclairage public ou privé ?</p>
+                </div>
+                <div class="radio-row">
+                    <label><input type="radio" name="q3" value="Public" required> Public</label>
+                    <label><input type="radio" name="q3" value="Privé"> Privé</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">
+                    <span>4°</span>
+                    <p>Est-ce que les nouveaux luminaires installés viennent bien en remplacement de luminaires préexistants ?</p>
+                </div>
+                <div class="radio-row">
+                    <label><input type="radio" name="q4" value="Oui" required> Oui</label>
+                    <label><input type="radio" name="q4" value="Non"> Non</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">
+                    <span>5°</span>
+                    <p>Le cas échéant, quel type d’éclairage précédent était installé sur le site et combien de luminaires ?</p>
+                </div>
+                <div class="field inline-field">
+                    <textarea name="q5" rows="3" placeholder="Ex : anciens luminaires LED, 12 luminaires..."></textarea>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">
+                    <span>6°</span>
+                    <p>L’installation actuelle est-elle raccordée au réseau électrique ?</p>
+                </div>
+                <div class="radio-row">
+                    <label><input type="radio" name="q6" value="Oui" required> Oui</label>
+                    <label><input type="radio" name="q6" value="Non"> Non</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">
+                    <span>7°</span>
+                    <p>L’installation actuelle est-elle sur piquets solaires ?</p>
+                </div>
+                <div class="radio-row">
+                    <label><input type="radio" name="q7" value="Oui" required> Oui</label>
+                    <label><input type="radio" name="q7" value="Non"> Non</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">
+                    <span>8°</span>
+                    <p>Est-ce que la société ci-dessous a réalisé l’installation ?</p>
+                </div>
+
+                <div class="company-name">LE POLE ENERGIE</div>
+
+                <div class="radio-row">
+                    <label><input type="radio" name="q8" value="Oui" required> Oui</label>
+                    <label><input type="radio" name="q8" value="Non"> Non</label>
+                </div>
+
+                <div class="field inline-field">
+                    <label for="q8_societe">Si non, quelle société est intervenue ?</label>
+                    <input type="text" id="q8_societe" name="q8_societe" placeholder="Nom de la société">
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">
+                    <span>9°</span>
+                    <p>Quel est le nombre de luminaires réellement installé ?</p>
+                </div>
+                <div class="field short-field">
+                    <input type="text" name="q9" placeholder="Ex : 12">
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">
+                    <span>10°</span>
+                    <p>Certains luminaires ont-ils été installés en intérieur ?</p>
+                </div>
+                <div class="radio-row">
+                    <label><input type="radio" name="q10" value="Oui" required> Oui</label>
+                    <label><input type="radio" name="q10" value="Non"> Non</label>
+                </div>
+            </div>
+
+            <div class="signature-box">
+                <p>J’atteste sur l’honneur l’exactitude des informations données.</p>
+
+                <div class="signature-grid">
+                    <div class="field">
+                        <label for="nom">Nom <span class="optional">(facultatif)</span></label>
+                        <input type="text" id="nom" name="nom" placeholder="Nom">
+                    </div>
+
+                    <div class="field">
+                        <label for="prenom">Prénom <span class="optional">(facultatif)</span></label>
+                        <input type="text" id="prenom" name="prenom" placeholder="Prénom">
+                    </div>
+
+                    <div class="field">
+                        <label for="date_signature">Date de signature <span class="optional">(facultatif)</span></label>
+                        <input type="date" id="date_signature" name="date_signature">
+                    </div>
+
+                    <div class="field">
+                        <label for="signature">Signature <span class="optional">(facultatif)</span></label>
+                        <input type="text" id="signature" name="signature" placeholder="Signature">
+                    </div>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button type="submit">Générer le document</button>
+            </div>
+        </form>
+    </section>
+
+    <section class="document-wrapper" id="documentWrapper">
+        <div class="document-actions">
+            <button class="secondary" type="button" onclick="retourFormulaire()">Modifier</button>
+            <button type="button" onclick="window.print()">Enregistrer en PDF</button>
+        </div>
+
+        <div class="paper" id="paper">
+            <div class="pdf-reference">
+                Nos références : <span data-output="references"></span>
+            </div>
+
+            <div class="pdf-question">
+                <div class="pdf-question-text">
+                    <span class="num">1°</span>
+                    Avez-vous signé un devis avec prime de CEE du demandeur TOTALENERGIES Electricité et Gaz France ?
+                </div>
+                <div class="pdf-answer">
+                    <div>
+                        <div class="label">Oui</div>
+                        <div class="check" data-check="q1:Oui"></div>
+                    </div>
+                    <div>
+                        <div class="label">Non</div>
+                        <div class="check" data-check="q1:Non"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pdf-question">
+                <div class="pdf-question-text">
+                    <span class="num">2°</span>
+                    La date de signature du devis est-elle la suivante ?
+                    <div class="pdf-subline">27/12/2024</div>
+                    <div class="pdf-subline">Si non, précisez la date</div>
+                    <div class="pdf-written" data-output="q2_date"></div>
+                </div>
+                <div class="pdf-answer">
+                    <div>
+                        <div class="label">Oui</div>
+                        <div class="check" data-check="q2:Oui"></div>
+                    </div>
+                    <div>
+                        <div class="label">Non</div>
+                        <div class="check" data-check="q2:Non"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pdf-question">
+                <div class="pdf-question-text">
+                    <span class="num">3°</span>
+                    S’agit-il d’un éclairage public ou privé ?
+                </div>
+                <div class="pdf-answer">
+                    <div>
+                        <div class="label">Public</div>
+                        <div class="check" data-check="q3:Public"></div>
+                    </div>
+                    <div>
+                        <div class="label">Privé</div>
+                        <div class="check" data-check="q3:Privé"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pdf-question">
+                <div class="pdf-question-text">
+                    <span class="num">4°</span>
+                    Est-ce que les nouveaux luminaires installés viennent bien en remplacement de luminaires préexistants ?
+                </div>
+                <div class="pdf-answer">
+                    <div>
+                        <div class="label">Oui</div>
+                        <div class="check" data-check="q4:Oui"></div>
+                    </div>
+                    <div>
+                        <div class="label">Non</div>
+                        <div class="check" data-check="q4:Non"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pdf-question">
+                <div class="pdf-question-text">
+                    <span class="num">5°</span>
+                    Le cas échéant, quel type d’éclairage précédent était installé sur le site et combien de luminaires ?
+                    <div class="pdf-written large" data-output="q5"></div>
+                </div>
+                <div></div>
+            </div>
+
+            <div class="pdf-question">
+                <div class="pdf-question-text">
+                    <span class="num">6°</span>
+                    L’installation actuelle est-elle raccordée au réseau électrique ?
+                </div>
+                <div class="pdf-answer">
+                    <div>
+                        <div class="label">Oui</div>
+                        <div class="check" data-check="q6:Oui"></div>
+                    </div>
+                    <div>
+                        <div class="label">Non</div>
+                        <div class="check" data-check="q6:Non"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pdf-question">
+                <div class="pdf-question-text">
+                    <span class="num">7°</span>
+                    L’installation actuelle est-elle sur piquets solaires ?
+                </div>
+                <div class="pdf-answer">
+                    <div>
+                        <div class="label">Oui</div>
+                        <div class="check" data-check="q7:Oui"></div>
+                    </div>
+                    <div>
+                        <div class="label">Non</div>
+                        <div class="check" data-check="q7:Non"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pdf-question">
+                <div class="pdf-question-text">
+                    <span class="num">8°</span>
+                    Est-ce que la société ci-dessous a réalisé l’installation ?
+                    <div class="pdf-subline">LE POLE ENERGIE</div>
+                    <div class="pdf-subline">Si non, quelle société est intervenue ?</div>
+                    <div class="pdf-written" data-output="q8_societe"></div>
+                </div>
+                <div class="pdf-answer">
+                    <div>
+                        <div class="label">Oui</div>
+                        <div class="check" data-check="q8:Oui"></div>
+                    </div>
+                    <div>
+                        <div class="label">Non</div>
+                        <div class="check" data-check="q8:Non"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pdf-question">
+                <div class="pdf-question-text">
+                    <span class="num">9°</span>
+                    Quel est le nombre de luminaires réellement installé ?
+                    <div class="pdf-written" data-output="q9"></div>
+                </div>
+                <div></div>
+            </div>
+
+            <div class="pdf-question">
+                <div class="pdf-question-text">
+                    <span class="num">10°</span>
+                    Certains luminaires ont-ils été installés en intérieur ?
+                </div>
+                <div class="pdf-answer">
+                    <div>
+                        <div class="label">Oui</div>
+                        <div class="check" data-check="q10:Oui"></div>
+                    </div>
+                    <div>
+                        <div class="label">Non</div>
+                        <div class="check" data-check="q10:Non"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pdf-signature">
+                <div class="pdf-signature-title">
+                    J’atteste sur l’honneur l’exactitude des informations données.
+                </div>
+
+                <div class="pdf-signature-grid">
+                    <div>NOM :</div>
+                    <div class="value" data-output="nom"></div>
+
+                    <div>Prénom :</div>
+                    <div class="value" data-output="prenom"></div>
+
+                    <div>Date de signature :</div>
+                    <div class="value" data-output="date_signature"></div>
+
+                    <div>Signature :</div>
+                    <div class="value" data-output="signature"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<script>
+    const form = document.getElementById('ceeForm');
+    const formCard = document.getElementById('formCard');
+    const documentWrapper = document.getElementById('documentWrapper');
+
+    function getRadioValue(name) {
+        const checked = document.querySelector(`input[name="${name}"]:checked`);
+        return checked ? checked.value : '';
+    }
+
+    function getFieldValue(name) {
+        const field = document.querySelector(`[name="${name}"]`);
+        return field ? field.value.trim() : '';
+    }
+
+    function formatDateFr(value) {
+        if (!value) return '';
+
+        const parts = value.split('-');
+        if (parts.length !== 3) return value;
+
+        return `${parts[2]}/${parts[1]}/${parts[0]}`;
+    }
+
+    function fillOutputs(data) {
+        document.querySelectorAll('[data-output]').forEach(element => {
+            const key = element.getAttribute('data-output');
+            element.textContent = data[key] || '';
+        });
+
+        document.querySelectorAll('[data-check]').forEach(element => {
+            const [field, expectedValue] = element.getAttribute('data-check').split(':');
+            element.textContent = data[field] === expectedValue ? 'X' : '';
+        });
+    }
+
+    function retourFormulaire() {
+        documentWrapper.style.display = 'none';
+        formCard.style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    form.addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+        }
+
+        const data = {
+            references: getFieldValue('references'),
+
+            q1: getRadioValue('q1'),
+            q2: getRadioValue('q2'),
+            q2_date: getFieldValue('q2_date'),
+
+            q3: getRadioValue('q3'),
+            q4: getRadioValue('q4'),
+            q5: getFieldValue('q5'),
+
+            q6: getRadioValue('q6'),
+            q7: getRadioValue('q7'),
+
+            q8: getRadioValue('q8'),
+            q8_societe: getFieldValue('q8_societe'),
+
+            q9: getFieldValue('q9'),
+            q10: getRadioValue('q10'),
+
+            nom: getFieldValue('nom'),
+            prenom: getFieldValue('prenom'),
+            date_signature: formatDateFr(getFieldValue('date_signature')),
+            signature: getFieldValue('signature'),
+        };
+
+        fillOutputs(data);
+
+        formCard.style.display = 'none';
+        documentWrapper.style.display = 'block';
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+</script>
+
+</body>
+</html>
